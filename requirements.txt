@@ -1,0 +1,8 @@
+# Dependências Python para os scripts da skill produzir-videos-rota-asiatica
+# (make_grids.py, img2vid.py, analyze_speed.py, yt_grid.py)
+# Nota: o motor `mauri` em tools/mauri/ usa seu próprio pyproject.toml + uv.lock via `uv sync`.
+
+Pillow>=10.2.0
+numpy>=1.26.0
+opencv-python-headless>=4.9.0
+yt-dlp>=2024.10.0

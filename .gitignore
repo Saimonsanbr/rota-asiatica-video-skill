@@ -1,0 +1,39 @@
+# Ambientes e segredos
+.env
+.env.*
+!.env.example
+.dev.vars
+*.key
+*.pem
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Node / Wrangler
+node_modules/
+.wrangler/
+
+# Saídas geradas e mídia temporária
+tools/mauri/out/
+tools/cf-image-cli/output/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.mp3
+*.m4a
+*.wav
+
+# Exceção: manter assets de exemplo do mauri
+!tools/mauri/examples/assets/*.m4a
+!tools/mauri/examples/assets/*.wav
+
+# Sistema operacional
+.DS_Store
+Thumbs.db

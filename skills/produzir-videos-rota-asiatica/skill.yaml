@@ -1,0 +1,5 @@
+name: "habilidade_inicial_produzir_videos_rota_asiatica"
+title: "Produzir vídeos Rota Asiática"
+description: "Produz vídeos no estilo Rota Asiática com montagem de cenas representativas, análise de áudio com timestamps, stock do Pexels, imagens do Pexels e do Wikimedia Commons com crédito queimado em Pillow, e montagem final com ffmpeg. Inclui o projeto de edição assistida: a partir de um roteiro (e áudio, quando houver), analisa ~10 stocks por cena, escolhe 3 a 5 candidatos (vídeo ou imagem), monta grids de escolha com ícone VÍDEO/IMAGEM, aguarda a escolha do usuário e só então monta o final. Inclui também YouTube como fonte complementar para cenas reais específicas (protestos, discursos), com trecho de no máximo 7s, nunca drone, e selo YOUTUBE no grid de escolha."
+category: "Work and knowledge"
+include_in_prompt: true
