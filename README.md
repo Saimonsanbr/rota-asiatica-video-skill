@@ -22,6 +22,7 @@ rota-asiatica-video-skill/
 │       ├── README.md                        # Resumo e histórico de validação
 │       ├── references/                      # Guias detalhados de cada etapa do pipeline
 │       │   ├── audio-timestamps.md          # Análise de áudio, pausas e divisão em blocos
+│       │   ├── bing-images.md               # Busca e curadoria de imagens reais via Bing (bingimg)
 │       │   ├── edicao-assistida.md          # Fluxo completo de edição assistida com grids
 │       │   ├── ffmpeg-montagem.md           # Montagem final (1280x720, 24fps, tpad, noise, concat)
 │       │   ├── images-credito.md            # Pexels + Wikimedia Commons e crédito queimado em Pillow
@@ -31,9 +32,10 @@ rota-asiatica-video-skill/
 │       └── scripts/                         # Ferramentas Python da skill
 │           ├── analyze_audio.py             # RMS por janela de tempo para achar pausas
 │           ├── analyze_speed.py             # Detector de slow motion (OpenCV + NumPy)
+│           ├── bingimg/                     # Busca e download de imagens reais no Bing (Python puro)
 │           ├── images_search.py             # Busca de imagens no Pexels e Wikimedia Commons
-│           ├── img2vid.py                   # Converte imagem em vídeo 5s Ken Burns + crédito Pillow
-│           ├── make_grids.py                # Monta grids PNG de escolha com selos VÍDEO/IMAGEM/YOUTUBE
+│           ├── img2vid.py                   # Converte imagem em vídeo 5s (Ken Burns / pan) + crédito Pillow
+│           ├── make_grids.py                # Monta grids PNG de escolha com selos VÍDEO/IMAGEM/BING IMG/YOUTUBE
 │           ├── pexels_search.py             # Busca e download de vídeos do Pexels
 │           └── yt_grid.py                   # Extrai frames do YouTube em grid PNG com timestamps
 └── tools/

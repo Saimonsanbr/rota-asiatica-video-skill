@@ -74,13 +74,14 @@ def draw_kind_badge(d, x, y, kind):
 
     Vídeo: retângulo escuro + triângulo de play + texto VÍDEO.
     Imagem: retângulo escuro + moldura com círculo e montanha + IMAGEM.
+    Bing: retângulo azul + moldura com círculo e montanha + BING IMG.
     YouTube: retângulo vermelho + triângulo de play + texto YOUTUBE.
     Desenhado com formas, não com emoji, para não depender de fonte.
     """
-    label = {"video": "VÍDEO", "image": "IMAGEM", "youtube": "YOUTUBE"}.get(kind, "VÍDEO")
-    bw = {"video": 170, "image": 190, "youtube": 210}.get(kind, 170)
+    label = {"video": "VÍDEO", "image": "IMAGEM", "bing": "BING IMG", "youtube": "YOUTUBE"}.get(kind, "VÍDEO")
+    bw = {"video": 170, "image": 190, "bing": 215, "youtube": 210}.get(kind, 170)
     bh = 44
-    fill = (200, 0, 0) if kind == "youtube" else (0, 0, 0)
+    fill = {"youtube": (200, 0, 0), "bing": (0, 102, 204)}.get(kind, (0, 0, 0))
     d.rectangle([x, y, x + bw, y + bh], fill=fill)
     d.rectangle([x, y, x + bw, y + bh], outline=(255, 255, 255), width=2)
     if kind == "youtube":

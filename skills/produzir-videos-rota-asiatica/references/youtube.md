@@ -34,9 +34,12 @@ abaixo.
   claramente "copyright", "não use", "compre atribuição", "licensing",
   "licencie o uso", ou se o canal for de arquivo licenciado
   (ex.: British Pathé e similares).
-- O trecho usado no final é baixado em **480p** (suficiente para o
-  corte de 7s e para o final em 1280x720). O grid de avaliação baixa
-  em 360p.
+- **Resolução do trecho final (regra atualizada 2026-12-09):** baixe o
+  trecho escolhido (máx. 7s, só o corte via `--download-sections`)
+  priorizando **1080p** (teto máximo) → fallback **720p** → fallback
+  **480p** (piso mínimo). **Nunca use 360p** no vídeo final. Para o
+  grid de avaliação (`yt_grid.py`), uma cópia leve em até **480p**
+  basta só para analisar (e é apagada logo depois).
 
 ## Ferramentas e ambiente
 
@@ -137,9 +140,10 @@ anotar início e fim em segundos (ex.: 72s–79s), com o que acontece
 nele (quem fala, o que se vê, se tem drone em algum segundo do trecho
 — se tiver, encurtar ou descartar).
 
-Baixar só o trecho escolhido, em 480p, com download-sections:
+Baixar só o trecho escolhido, priorizando 1080p → 720p → 480p (nunca 360p), com `download-sections`:
 ```
-yt-dlp -f "bv*[height<=480][ext=mp4]+ba[ext=m4a]/b[height<=480]" \
+yt-dlp -f "bv*[height<=1080][height>=480][ext=mp4]+ba[ext=m4a]/bv*[height<=1080][height>=480]+ba/b[height<=1080][height>=480]" \
+  --merge-output-format mp4 \
   --download-sections "*72-79" --force-keyframes-at-cuts \
   -o "trecho.mp4" "https://youtu.be/<ID>"
 ```
@@ -172,8 +176,9 @@ com timestamp.)
 
 ## O que NÃO fazer
 
-- Não baixar o vídeo inteiro em 1080p/4K para avaliar — 360p basta
-  para o grid, 480p basta para o trecho final.
+- Não baixar o vídeo inteiro em 1080p/4K para avaliar — até 480p basta
+  para o grid de avaliação (apagado depois); no trecho final (máx. 7s),
+  baixe só o recorte priorizando 1080p → 720p → 480p (nunca 360p).
 - Não usar mais de 7s por trecho, nem "só mais um pouquinho porque
   o vídeo é bom" — se precisar de mais, corta outro trecho de 7s.
 - Não usar drone/aéreo em nenhuma hipótese, nem 1 segundo.

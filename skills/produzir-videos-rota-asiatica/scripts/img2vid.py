@@ -137,6 +137,10 @@ def build_filter(anim, composition, grain, has_credit):
         a = f"[c]crop={VID_W}:{VID_H}:x='(in_w-{VID_W})/2':y='(in_h-{VID_H})*n/{frames}'[a]"
     elif anim == "pan-up":
         a = f"[c]crop={VID_W}:{VID_H}:x='(in_w-{VID_W})/2':y='(in_h-{VID_H})*(1-n/{frames})'[a]"
+    elif anim == "pan-right":
+        a = f"[c]crop={VID_W}:{VID_H}:x='(in_w-{VID_W})*n/{frames}':y='(in_h-{VID_H})/2'[a]"
+    elif anim == "pan-left":
+        a = f"[c]crop={VID_W}:{VID_H}:x='(in_w-{VID_W})*(1-n/{frames})':y='(in_h-{VID_H})/2'[a]"
     elif anim == "static":
         a = f"[c]scale={VID_W}:{VID_H},fps={FPS}[a]"
     else:  # zoom-in
@@ -156,7 +160,7 @@ def main():
     ap.add_argument("--credit", default="", help="Texto do crédito; vazio = sem crédito (Pexels)")
     ap.add_argument("--credit-size", choices=list(CREDIT_SIZES), default="medium")
     ap.add_argument("--font", default=None, help="Caminho para Poppins-Regular.ttf")
-    ap.add_argument("--anim", choices=["zoom-in", "zoom-out", "pan-down", "pan-up", "static"], default="zoom-in")
+    ap.add_argument("--anim", choices=["zoom-in", "zoom-out", "pan-down", "pan-up", "pan-left", "pan-right", "static"], default="zoom-in")
     ap.add_argument("--composition", choices=["single", "duo"], default="single")
     ap.add_argument("--grain", action="store_true", help="Ruído leve tipo VHS (alls=12)")
     ap.add_argument("--author", default="")

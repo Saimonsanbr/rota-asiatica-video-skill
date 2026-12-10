@@ -104,12 +104,15 @@ python3 scripts/pexels_search.py "China street night crowd" --per-page 10
 python3 scripts/pexels_search.py "Buddhist temple forest" --per-page 10
 ```
 
-Imagens, quando a cena pede foto (ou quando o vídeo não cobre bem):
+Imagens, quando a cena pede foto (ou quando o vídeo/YouTube não tem variedade para algo real):
 
 ```sh
 python3 scripts/images_search.py "Tokyo night" --source pexels --per-page 10
 python3 scripts/images_search.py "Tokyo night" --source commons --per-page 10
+python3 scripts/bingimg/bingimg.py download "termo real em ingles" --limit 6 --aspect 16:9 --min-width 1280 --type photo --outdir ./bing_cands --json
 ```
+
+Ver `references/bing-images.md` para curadoria de imagens do Bing (`kind: "bing"` no grid, selo azul **BING IMG**) e animação com `scripts/img2vid.py`.
 
 Use 1 ou 2 termos de busca por cena, em inglês, com o país ou a
 cidade no termo quando importar ("China", "Shanghai", "Wuhan",

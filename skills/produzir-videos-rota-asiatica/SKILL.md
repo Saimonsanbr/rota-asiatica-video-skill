@@ -1,6 +1,6 @@
 ---
 name: produzir-videos-rota-asiatica
-description: Produz vídeos no estilo Rota Asiática com montagem de cenas representativas, análise de áudio com timestamps, stock do Pexels, imagens do Pexels e do Wikimedia Commons com crédito queimado em Pillow, e montagem final com ffmpeg. Inclui o projeto de edição assistida, que a partir de um roteiro (e áudio, quando houver) analisa ~10 stocks por cena, escolhe 3 a 5 candidatos (vídeo ou imagem), monta grids de escolha com ícone VÍDEO/IMAGEM, aguarda a escolha do usuário e só então monta o final. Inclui também YouTube como fonte complementar para cenas reais específicas (protestos, discursos), com trecho de no máximo 7s, nunca drone, e selo YOUTUBE no grid de escolha.
+description: Produz vídeos no estilo Rota Asiática com montagem de cenas representativas, análise de áudio com timestamps, stock do Pexels, imagens do Pexels, Wikimedia Commons (com crédito queimado em Pillow) e Bing Images (bingimg) animadas em vídeo, e montagem final com ffmpeg. Inclui o projeto de edição assistida, que a partir de um roteiro (e áudio, quando houver) analisa ~10 stocks por cena, escolhe 3 a 5 candidatos (vídeo ou imagem), monta grids de escolha com ícone VÍDEO/IMAGEM/BING IMG/YOUTUBE, aguarda a escolha do usuário e só então monta o final. Inclui também YouTube como fonte complementar para cenas reais específicas (protestos, discursos), com trecho de no máximo 7s, nunca drone, e selo YOUTUBE no grid de escolha.
 ---
 
 # Produzir vídeos Rota Asiática
@@ -52,8 +52,9 @@ description: Produz vídeos no estilo Rota Asiática com montagem de cenas repre
   - **`prioridade: stock`**: fácil de ilustrar em stock (só vai ao YouTube
     se os stocks estiverem fracos).
   - **`prioridade: youtube`**: cena real, histórica ou jornalística —
-    busca limitada no YouTube + ~2 de stock (ou Wikimedia Commons em
-    casos históricos).
+    busca limitada no YouTube + ~2 de stock (ou Wikimedia Commons /
+    **`bingimg`** quando houver pouca variedade no YouTube e precisar de
+    imagens reais animadas para não repetir vídeo).
   - **`prioridade: motion`**: estatística, proporção, esquema visual,
     conceito abstrato ou colagem editorial feita com **`mauri`** (e
     **`cf-image-cli`** no modo `motion_imagem`).
@@ -133,7 +134,7 @@ description: Produz vídeos no estilo Rota Asiática com montagem de cenas repre
 - Use nas cenas marcadas com **`prioridade: motion`** na etapa inicial
   (dados/proporções, esquemas com ícones, conceitos abstratos ou
   colagens editoriais).
-- **Motor (`mauri`):** pasta `tools/mauri` do repositório (ou o diretório local onde o `mauri` foi instalado).
+- **Motor (`mauri`):** `/Users/saimosan/.gemini/antigravity/scratch/mauri`
   - Leia `README.md`, `STYLE_GUIDE.md` e os 4 moldes em `examples/`
     (`01_proporcao`, `02_combo_radial`, `03_tamanhos_tag`,
     `04_feminismo_collage`).
@@ -148,9 +149,7 @@ description: Produz vídeos no estilo Rota Asiática com montagem de cenas repre
     **`motion_imagem`** (PNG recortado sem fundo + câmera viva + texto
     pontual sincronizado com o áudio).
 - **Gerador de imagens (`cf-image-cli`):**
-  pasta `tools/cf-image-cli` do repositório (requer deploy local na conta
-  Cloudflare do usuário via `wrangler` e `CF_IMAGE_WORKER_URL` configurada
-  em `.env` ou no ambiente — veja `tools/cf-image-cli/README.md`).
+  `/Users/saimosan/.gemini/antigravity/scratch/cf-image-cli`
   - Para o modo `motion_imagem`, gere com `node cli.mjs "<prompt>"` em
     fundo verde chapado (`#00FF00`), remova o verde + *despill* em Python
     (`numpy` + `Pillow`) salvando PNG `RGBA` com *tight crop*, e referencie
@@ -218,8 +217,12 @@ description: Produz vídeos no estilo Rota Asiática com montagem de cenas repre
   intercalando. **Nunca use drone / imagem aérea, a qualquer custo.**
 - Evite vídeos com mais de 20 minutos (demoram para baixar e avaliar).
   Avalie com o grid (`scripts/yt_grid.py -n 35 --cols 5`), que baixa
-  cópia leve em 360p e apaga o vídeo temporário. O trecho final é
-  baixado em 480p.
+  cópia leve em até 480p só para análise e apaga o vídeo temporário.
+- **Resolução do trecho final (regra atualizada 2026-12-09):** na hora
+  de baixar o trecho escolhido (máx. 7s, via `--download-sections`) para
+  a montagem final, priorize **1080p** (máximo); se não houver 1080p,
+  tente **720p**; se não houver, **480p** (mínimo aceito). **Nunca use
+  vídeos em 360p** na montagem final.
 - **Não rode slow motion (`scripts/analyze_speed.py`) em vídeos do
   YouTube** — a verificação de slow motion vale só para stock (Pexels).
 - No grid de escolha (`scripts/make_grids.py`), o candidato do YouTube
@@ -229,15 +232,20 @@ description: Produz vídeos no estilo Rota Asiática com montagem de cenas repre
 - Caso não haja `yt-dlp` no PATH, use o venv persistente em
   `~/workspace/imagine_media/youtube/ytvenv`. Não use /tmp.
 
-## Usar imagens (Pexels e Wikimedia Commons)
+## Usar imagens (Pexels, Wikimedia Commons e Bing / `bingimg`)
 
-- Use imagens do Pexels e do Wikimedia Commons além dos vídeos do Pexels, com a lógica do programa broll do usuário.
+- Use imagens do Pexels, do Wikimedia Commons e do **Bing (`scripts/bingimg/bingimg.py`)** além dos vídeos do Pexels e YouTube, transformando todas em vídeo com movimento antes da montagem final.
+
+- **Quando usar `bingimg` (Bing Images):** especialmente quando não achar bons vídeos no YouTube ou houver pouca variedade para um tema real/específico (notícias, empresas, locais, eventos reais) — em vez de repetir o mesmo vídeo, intercale imagens reais do Bing animadas com efeitos de movimento (`scripts/img2vid.py`). Leia o passo a passo completo em `references/bing-images.md` (e a CLI em `scripts/bingimg/README.md`).
+  - Comando padrão horizontal (16:9): `python3 scripts/bingimg/bingimg.py download "<assunto>" --limit 6 --aspect 16:9 --min-width 1280 --type photo --outdir <pasta> --json`
+  - Comando vertical (9:16): `python3 scripts/bingimg/bingimg.py download "<assunto>" --limit 5 --aspect 9:16 --outdir <pasta> --json`
+  - Descarte imagens com marca d'água (Getty, Shutterstock, Alamy, iStock) ou texto de capa antes de colocar no grid. No grid (`scripts/make_grids.py`), use `kind: "bing"` (selo azul **BING IMG**).
 
 - Pixabay está fora desta skill: o broll até tem Pixabay, mas exige chave de API e o usuário excluiu por ser mais chato. Não busque no Pixabay.
 
-- Mostre a miniatura, o autor, a licença e se o crédito é obrigatório antes de baixar qualquer imagem. Baixe só a aprovada.
+- Mostre a miniatura, o autor, a licença e se o crédito é obrigatório antes de baixar qualquer imagem (no Bing, mostre a miniatura e a fonte `source` no grid). Baixe/use na montagem final só a aprovada.
 
-- Toda imagem vira vídeo antes da montagem final. Nunca entra imagem parada direto no final. O vídeo da imagem tem 5s, 1920x1080, 30 fps, sem áudio, com animação lenta tipo Ken Burns (zoom-in por padrão).
+- Toda imagem vira vídeo antes da montagem final. Nunca entra imagem parada direto no final. O vídeo da imagem tem 5s, 1920x1080, 30 fps, sem áudio, com animação lenta estilo broll (`zoom-in`, `zoom-out`, `pan-left`, `pan-right`, `pan-up`, `pan-down`; `--composition duo` para fotos verticais/quadradas com fundo desfocado). Varie o movimento entre cenas seguidas.
 
 - Rode scripts/images_search.py para buscar imagens e scripts/img2vid.py para transformar a imagem em vídeo. Leia o detalhe completo em references/images-credito.md.
 
